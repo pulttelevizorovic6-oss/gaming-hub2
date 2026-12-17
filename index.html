@@ -20,7 +20,7 @@
     <nav class="desktop-nav">
       <a class="nav-link active" href="#home">Главная</a><a class="nav-link" href="#games">Игры</a>
       <a class="nav-link" href="#news">Новости</a><a class="nav-link" href="#tournaments">Турниры</a>
-      <a class="nav-link" href="#guides">Гайды</a>
+      <a class="nav-link" href="#guides">Гайды</a><a class="nav-link" href="#videos">Видео</a>
     </nav>
     <div class="top-actions">
       <button class="icon-button" id="searchToggle" aria-label="Открыть поиск">⌕</button>
@@ -97,6 +97,49 @@
       <p class="content-disclaimer">Важно: это учебная подборка, а не автоматически обновляемая мета. Патчи, позиции гранат и эффективность предметов меняются — сверяй информацию с текущей версией игры.</p>
     </section>
 
+
+    <section class="wrap section video-section" id="videos">
+      <div class="section-heading">
+        <div><div class="eyebrow">СМОТРИ И ПОВТОРЯЙ</div><h2>ВИДЕО <span>ГАЙДЫ</span></h2>
+        <p class="video-intro">Подборки обучающих роликов по CS2, Dota 2 и Deadlock. Добавляй проверенные YouTube-видео — они будут открываться прямо на сайте.</p></div>
+        <span class="section-index">06 / VIDEO</span>
+      </div>
+      <div class="video-toolbar">
+        <div class="video-tabs" id="videoTabs">
+          <button class="video-tab active" data-video-filter="Все">Все игры</button>
+          <button class="video-tab" data-video-filter="CS2">CS2</button>
+          <button class="video-tab" data-video-filter="Dota 2">Dota 2</button>
+          <button class="video-tab" data-video-filter="Deadlock">Deadlock</button>
+        </div>
+        <input id="videoSearch" type="search" placeholder="Поиск видео..." aria-label="Поиск видео">
+      </div>
+      <div class="video-grid" id="videoGrid"></div>
+      <div class="video-empty" id="videoEmpty" hidden>Пока нет добавленных видео. Используй поиск YouTube или добавь ссылку ниже.</div>
+      <div class="video-add-panel">
+        <div class="video-add-copy"><span class="video-add-label">ТВОЯ БИБЛИОТЕКА</span><h3>Добавить видео-гайд</h3>
+          <p>Вставь ссылку на обычное YouTube-видео. Поддерживаются ссылки youtube.com/watch?v=… и youtu.be/…</p></div>
+        <form id="videoAddForm" class="video-form">
+          <label>Название видео<input id="videoTitle" type="text" maxlength="90" placeholder="Например: Mirage — смок на CT" required></label>
+          <div class="video-form-row">
+            <label>Игра<select id="videoGame"><option>CS2</option><option>Dota 2</option><option>Deadlock</option></select></label>
+            <label>Категория<select id="videoCategory"><option>Раскидки</option><option>Герои и билды</option><option>Тактика</option><option>Для новичков</option></select></label>
+          </div>
+          <label>Ссылка на YouTube<input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." required></label>
+          <button class="button button-primary video-submit" type="submit">＋ Добавить видео</button>
+          <p class="video-form-note">Добавленные пользователем видео сохраняются в этом браузере. Чтобы показать их всем посетителям, добавь их в список videos в файле videos.js и загрузи файл на GitHub.</p>
+          <p class="video-form-error" id="videoFormError" role="alert" hidden></p>
+        </form>
+      </div>
+      <div class="video-modal" id="videoModal" aria-hidden="true">
+        <div class="video-modal-backdrop" data-video-close></div>
+        <div class="video-modal-card" role="dialog" aria-modal="true" aria-label="Видеоплеер">
+          <button class="video-modal-close" data-video-close aria-label="Закрыть">×</button>
+          <div class="video-frame-wrap"><iframe id="videoFrame" title="YouTube видео-гайд" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <h3 id="videoModalTitle"></h3>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap saved-section" id="saved"><div><div class="eyebrow">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</div><h2>ИЗБРАННОЕ <span id="savedCount">0</span></h2><p>Сохраняй интересные материалы, чтобы вернуться к ним позже. Список хранится в этом браузере.</p></div><div class="saved-items" id="savedItems"><span class="saved-empty">Пока ничего нет — нажми ♡ на карточке материала.</span></div></section>
   </main>
 
@@ -106,5 +149,6 @@
   <div class="modal" id="articleModal" aria-hidden="true"><div class="modal-backdrop" data-close></div><article class="modal-card"><button class="modal-close" data-close aria-label="Закрыть">×</button><div class="modal-kicker" id="modalGame"></div><h2 id="modalTitle"></h2><p id="modalText"></p><div class="modal-note">Это демонстрационный материал. Добавь собственную статью или подключи новостной источник, чтобы публиковать актуальные данные.</div></article></div>
   <script src="config.js"></script>
   <script src="app.js"></script>
+  <script src="videos.js"></script>
 </body>
 </html>
